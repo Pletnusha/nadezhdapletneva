@@ -1,288 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nadezhda Pletneva — Digital Business Card</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nadia Pletneva — L&D Consultant · AI Adoption</title>
+<meta name="description" content="Progetto la tua metamorfosi con AI. Prompt Engineering, Piattaforme Educative, AI Assistants.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --text: #1A2332;
+    --muted: #546E7A;
+    --cyan: #0097A7;
+    --red: #DC143C;
+    --border: rgba(84, 110, 122, 0.15);
+    --tag-bg: rgba(0, 151, 167, 0.07);
+  }
 
-  <!-- Playfair Display: closest to Vogue editorial serif -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet" />
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  <!-- QR code library (CDN, no install needed) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    padding: 24px 16px;
+    font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
 
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 40px 32px 32px;
+    box-shadow: 0 8px 40px rgba(84, 110, 122, 0.10), 0 1px 3px rgba(0,0,0,0.04);
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.6s ease 0.1s forwards;
+  }
 
-    :root {
-      --black: #0a0a0a;
-      --white: #fafaf8;
-      --accent: #8a7a6a;
-      --thin: 300;
-      --card-w: 420px;
-    }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
 
-    body {
-      background: #e8e6e1;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--black);
-    }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan), var(--red), var(--cyan));
+    background-size: 200% 100%;
+    animation: shimmer 4s ease infinite;
+    border-radius: 14px 14px 0 0;
+  }
 
-    /* ── CARD ── */
-    .card {
-      width: var(--card-w);
-      background: var(--white);
-      color: var(--black);
-      border: 1px solid #d0ccc6;
-      padding: 56px 40px 48px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 32px 80px rgba(0,0,0,0.22);
-    }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
 
-    /* thin horizontal rules Vogue-style */
-    .card::before,
-    .card::after {
-      content: '';
-      display: block;
-      width: 40px;
-      height: 1px;
-      background: var(--accent);
-      margin: 0 auto;
-    }
-    .card::before { margin-bottom: 32px; }
-    .card::after  { margin-top: 32px; }
+  @media (prefers-reduced-motion: reduce) {
+    .card { animation-duration: 0.01s; }
+    .card::before { animation: none; }
+  }
 
-    /* ── NAME ── */
-    .name {
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: clamp(28px, 7vw, 36px);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      line-height: 1.1;
-      color: var(--black);
-    }
+  h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
 
-    /* ── RULE under name ── */
-    .name-rule {
-      width: 100%;
-      height: 1px;
-      background: var(--accent);
-      opacity: 0.4;
-      margin: 20px 0;
-    }
+  .role {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 22px;
+  }
 
-    /* ── TITLE ── */
-    .title {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 300;
-      font-size: 13px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      line-height: 1.7;
-      color: var(--accent);
-      max-width: 300px;
-    }
+  .accent-line {
+    width: 48px;
+    height: 2px;
+    background: var(--cyan);
+    margin-bottom: 20px;
+  }
 
-    /* ── CONTACTS ── */
-    .contacts {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      align-items: center;
-    }
+  .tagline {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.5;
+    max-width: 300px;
+    margin-bottom: 28px;
+  }
 
-    .contacts a {
-      color: var(--black);
-      text-decoration: none;
-      font-size: 14px;
-      letter-spacing: 0.08em;
-      font-weight: 300;
-      opacity: 0.85;
-      transition: opacity 0.2s;
-    }
+  .services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
 
-    .contacts a:hover {
-      opacity: 1;
-    }
+  .tag {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cyan);
+    padding: 5px 12px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    white-space: nowrap;
+  }
 
-    /* ── QR ── */
-    .qr-section {
-      margin-top: 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: 16px;
+  }
 
-    .qr-label {
-      font-size: 10px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--accent);
-      opacity: 0.7;
-    }
+  .contact a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 7px 0;
+    transition: color 0.2s ease;
+  }
 
-    #qrcode {
-      background: var(--black);
-      padding: 8px;
-    }
+  .contact a:hover, .contact a:focus-visible {
+    color: var(--cyan);
+  }
 
-    #qrcode img,
-    #qrcode canvas {
-      display: block;
-    }
+  .contact a:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
-    /* ── BUTTONS ── */
-    .btn-group {
-      margin-top: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      align-items: center;
-      width: 100%;
-    }
+  .icon {
+    width: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--cyan);
+    flex-shrink: 0;
+  }
 
-    .btn-action {
-      display: block;
-      width: 100%;
-      padding: 12px 28px;
-      border: 1px solid var(--black);
-      color: var(--black);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      cursor: pointer;
-      background: transparent;
-      text-decoration: none;
-      text-align: center;
-      transition: background 0.25s, color 0.25s;
-    }
+  .icon.li {
+    font-size: 11px;
+    font-weight: 700;
+  }
 
-    .btn-action:hover {
-      background: var(--black);
-      color: var(--white);
-    }
-
-    /* ── SAVE BUTTON ── */
-    .btn-save {
-      margin-top: 28px;
-      display: inline-block;
-      padding: 11px 32px;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      cursor: pointer;
-      background: transparent;
-      transition: background 0.25s, color 0.25s;
-    }
-
-    .btn-save:hover {
-      background: var(--accent);
-      color: var(--white);
-    }
-
-    /* ── PRINT hint ── */
-    .hint {
-      margin-top: 14px;
-      font-size: 10px;
-      letter-spacing: 0.15em;
-      color: var(--accent);
-      opacity: 0.5;
-      text-transform: uppercase;
-    }
-
-    @media (max-width: 480px) {
-      .card { width: 92vw; padding: 44px 28px 40px; }
-    }
-
-    @media print {
-      body { background: white; }
-      .btn-save, .hint { display: none; }
-    }
-  </style>
+  .location {
+    font-size: 11px;
+    color: var(--muted);
+    opacity: 0.6;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 18px;
+  }
+</style>
 </head>
 <body>
+  <main class="card">
+    <h1>Nadia Pletneva</h1>
+    <p class="role">L&amp;D Consultant · AI Adoption</p>
+    <div class="accent-line"></div>
+    <p class="tagline">Progetto la tua metamorfosi con AI.</p>
 
-<article class="card">
+    <div class="services">
+      <span class="tag">Prompt Engineering</span>
+      <span class="tag">Piattaforme Educative</span>
+      <span class="tag">AI Assistants</span>
+    </div>
 
-  <h1 class="name">Nadezhda Pletneva</h1>
+    <div class="divider"></div>
 
-  <div class="name-rule"></div>
+    <nav class="contact">
+      <a href="tel:+393807783428"><span class="icon">☎</span>+39 380 778 3428</a>
+      <a href="mailto:pletnusha@gmail.com"><span class="icon">✉</span>pletnusha@gmail.com</a>
+      <a href="https://www.linkedin.com/in/nadezhda-pletneva" target="_blank" rel="noopener noreferrer"><span class="icon li">in</span>linkedin.com/in/nadezhda-pletneva</a>
+    </nav>
 
-  <p class="title">
-    AI Learning &amp; Digital Transformation Consultant<br>
-    Instructional Design Leader
-  </p>
-
-  <div class="contacts">
-    <a href="mailto:pletnusha@gmail.com">pletnusha@gmail.com</a>
-    <a href="tel:+39380783428">+39 380 783 428</a>
-  </div>
-
-  <div class="btn-group">
-    <a class="btn-action" href="mailto:pletnusha@gmail.com">Write me</a>
-    <button class="btn-action" onclick="saveContact()">Save Contact</button>
-  </div>
-
-  <div class="qr-section" style="display:none">
-    <span class="qr-label">Scan to connect</span>
-    <div id="qrcode"></div>
-  </div>
-
-  <button class="btn-save" onclick="saveContact()" style="display:none">Save Contact</button>
-  <span class="hint" style="display:none">vCard · opens in your contacts app</span>
-
-</article>
-
-<script>
-  /* ── QR code: links to a mailto for now; swap URL as needed ── */
-  new QRCode(document.getElementById("qrcode"), {
-    text: "mailto:pletnusha@gmail.com",
-    width: 100,
-    height: 100,
-    colorDark: "#fafaf8",
-    colorLight: "#0a0a0a",
-    correctLevel: QRCode.CorrectLevel.M
-  });
-
-  /* ── vCard download ── */
-  function saveContact() {
-    const vcard =
-      "BEGIN:VCARD\n" +
-      "VERSION:3.0\n" +
-      "FN:Nadezhda Pletneva\n" +
-      "TITLE:AI Learning & Digital Transformation Consultant\n" +
-      "EMAIL:pletnusha@gmail.com\n" +
-      "TEL:+39380783428\n" +
-      "END:VCARD";
-
-    const blob = new Blob([vcard], { type: "text/vcard" });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement("a");
-    a.href     = url;
-    a.download = "nadezhda-pletneva.vcf";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-</script>
-
+    <p class="location">Milano · Roma</p>
+  </main>
 </body>
 </html>
