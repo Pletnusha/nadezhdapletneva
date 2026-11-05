@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "npletneva-payload": {
+      "type": "http",
+      "url": "https://npletneva.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PAYLOAD_API_KEY}"
+      }
+    }
+  }
+}
